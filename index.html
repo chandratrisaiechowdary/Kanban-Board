@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional Kanban Task Management Board">
+    <title>My Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">✓</div>
+            <div>
+                <h1>TaskFlow</h1>
+                <p>Simple task management</p>
+            </div>
+        </div>
+
+        <div class="header-status">
+            <span class="status-dot"></span>
+            <span>Workspace Active</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <div>
+                <p class="eyebrow">MY WORKSPACE</p>
+                <h2>My Dashboard</h2>
+                <p class="subtitle">
+                    Organize your tasks, track your progress, and stay productive.
+                </p>
+            </div>
+
+            <div class="task-summary">
+                <strong>6</strong>
+                <span>Total Tasks</span>
+            </div>
+        </section>
+
+        <section class="add-task-section">
+            <form class="add-task">
+                <div class="input-group">
+                    <label for="task">Task name</label>
+                    <input
+                        type="text"
+                        id="task"
+                        placeholder="What needs to be done?"
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="priority">Priority</label>
+                    <select id="priority">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+
+                <button type="button" class="add-button">
+                    <span>+</span>
+                    Add Task
+                </button>
+            </form>
+        </section>
+
+        <section class="board">
+
+            <!-- TO DO -->
+            <div class="column todo-column">
+                <div class="column-header">
+                    <div>
+                        <div class="column-title">
+                            <span class="column-dot todo-dot"></span>
+                            <h3>To Do</h3>
+                        </div>
+                        <p>Tasks waiting to be started</p>
+                    </div>
+
+                    <span class="task-count">2</span>
+                </div>
+
+                <div class="tasks">
+
+                    <article class="task-card">
+                        <div class="card-top">
+                            <span class="priority priority-low">Low</span>
+                            <button class="more-btn" type="button">•••</button>
+                        </div>
+
+                        <h4>Learn HTML</h4>
+                        <p>Build a strong foundation in HTML structure and elements.</p>
+
+                        <div class="card-footer">
+                            <span>📅 Dec 20, 2026</span>
+                        </div>
+                    </article>
+
+                    <article class="task-card">
+                        <div class="card-top">
+                            <span class="priority priority-high">High</span>
+                            <button class="more-btn" type="button">•••</button>
+                        </div>
+
+                        <h4>Design Homepage</h4>
+                        <p>Create a clean and professional homepage layout.</p>
+
+                        <div class="card-footer">
+                            <span>📅 Dec 21, 2026</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
+            <!-- IN PROGRESS -->
+            <div class="column progress-column">
+                <div class="column-header">
+                    <div>
+                        <div class="column-title">
+                            <span class="column-dot progress-dot"></span>
+                            <h3>In Progress</h3>
+                        </div>
+                        <p>Tasks currently being worked on</p>
+                    </div>
+
+                    <span class="task-count">2</span>
+                </div>
+
+                <div class="tasks">
+
+                    <article class="task-card">
+                        <div class="card-top">
+                            <span class="priority priority-medium">Medium</span>
+                            <button class="more-btn" type="button">•••</button>
+                        </div>
+
+                        <h4>Write CSS</h4>
+                        <p>Style the application with a modern and responsive design.</p>
+
+                        <div class="card-footer">
+                            <span>📅 Dec 22, 2026</span>
+                        </div>
+                    </article>
+
+                    <article class="task-card">
+                        <div class="card-top">
+                            <span class="priority priority-high">High</span>
+                            <button class="more-btn" type="button">•••</button>
+                        </div>
+
+                        <h4>Create Components</h4>
+                        <p>Build reusable components for the Kanban application.</p>
+
+                        <div class="card-footer">
+                            <span>📅 Dec 23, 2026</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
+            <!-- DONE -->
+            <div class="column done-column">
+                <div class="column-header">
+                    <div>
+                        <div class="column-title">
+                            <span class="column-dot done-dot"></span>
+                            <h3>Done</h3>
+                        </div>
+                        <p>Successfully completed tasks</p>
+                    </div>
+
+                    <span class="task-count">2</span>
+                </div>
+
+                <div class="tasks">
+
+                    <article class="task-card completed">
+                        <div class="card-top">
+                            <span class="priority priority-low">Low</span>
+                            <button class="more-btn" type="button">•••</button>
+                        </div>
+
+                        <h4>Create Project Folder</h4>
+                        <p>Set up the project structure and required files.</p>
+
+                        <div class="card-footer">
+                            <span>✓ Completed · Dec 18, 2026</span>
+                        </div>
+                    </article>
+
+                    <article class="task-card completed">
+                        <div class="card-top">
+                            <span class="priority priority-medium">Medium</span>
+                            <button class="more-btn" type="button">•••</button>
+                        </div>
+
+                        <h4>Set Up VS Code</h4>
+                        <p>Configure the development environment for the project.</p>
+
+                        <div class="card-footer">
+                            <span>✓ Completed · Dec 19, 2026</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>TaskFlow Kanban Board</p>
+            <span>Built with HTML & CSS</span>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
