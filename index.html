@@ -1,228 +1,251 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Professional Kanban Task Management Board">
-    <title>My Dashboard</title>
+
+    <title>TaskFlow - Project Dashboard</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header class="topbar">
-        <div class="brand">
-            <div class="brand-icon">✓</div>
-            <div>
-                <h1>TaskFlow</h1>
-                <p>Simple task management</p>
+<div class="app-container">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span class="logo-icon">✦</span>
+            <h2>TaskFlow</h2>
+        </div>
+
+        <p class="menu-heading">MENU</p>
+
+        <nav class="navigation">
+            <a href="#" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#board" class="nav-link">
+                <span>▤</span> My Tasks
+            </a>
+
+            <a href="#calendar" class="nav-link">
+                <span>▦</span> Calendar
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">C</div>
+                <div>
+                    <h4>My Workspace</h4>
+                    <p>Personal Account</p>
+                </div>
             </div>
         </div>
 
-        <div class="header-status">
-            <span class="status-dot"></span>
-            <span>Workspace Active</span>
-        </div>
-    </header>
+    </aside>
 
-    <main class="container">
 
-        <section class="hero">
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="top-header">
+
             <div>
-                <p class="eyebrow">MY WORKSPACE</p>
-                <h2>My Dashboard</h2>
+                <p class="welcome">Workspace / Dashboard</p>
+                <h1>My Dashboard</h1>
                 <p class="subtitle">
-                    Organize your tasks, track your progress, and stay productive.
+                    Manage your tasks and achieve your goals.
                 </p>
             </div>
 
-            <div class="task-summary">
-                <strong>6</strong>
-                <span>Total Tasks</span>
+            <div class="header-right">
+                <input
+                    type="search"
+                    id="search-task"
+                    placeholder="⌕  Search tasks..."
+                >
+
+                <div class="header-avatar">C</div>
             </div>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">▤</div>
+                <p>Total Tasks</p>
+                <h2 id="total-count">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">◷</div>
+                <p>To Do</p>
+                <h2 id="stat-todo">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">↻</div>
+                <p>In Progress</p>
+                <h2 id="stat-doing">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <p>Completed</p>
+                <h2 id="stat-done">0</h2>
+            </div>
+
         </section>
 
-        <section class="add-task-section">
-            <form class="add-task">
-                <div class="input-group">
-                    <label for="task">Task name</label>
-                    <input
-                        type="text"
-                        id="task"
-                        placeholder="What needs to be done?"
-                    >
-                </div>
 
-                <div class="input-group">
-                    <label for="priority">Priority</label>
-                    <select id="priority">
-                        <option value="low">Low</option>
-                        <option value="medium">Medium</option>
-                        <option value="high">High</option>
-                    </select>
-                </div>
+        <!-- ADD TASK -->
+        <section class="add-section">
 
-                <button type="button" class="add-button">
-                    <span>+</span>
-                    Add Task
+            <div>
+                <h2>Create a New Task</h2>
+                <p>Add your tasks and organize your workflow.</p>
+            </div>
+
+            <form id="task-form">
+
+                <input
+                    type="text"
+                    id="task-title"
+                    placeholder="Enter task name..."
+                    required
+                >
+
+                <select id="task-priority">
+                    <option value="Low">Low Priority</option>
+                    <option value="Medium" selected>Medium Priority</option>
+                    <option value="High">High Priority</option>
+                </select>
+
+                <button type="submit" class="add-button">
+                    + Add Task
                 </button>
+
             </form>
-        </section>
-
-        <section class="board">
-
-            <!-- TO DO -->
-            <div class="column todo-column">
-                <div class="column-header">
-                    <div>
-                        <div class="column-title">
-                            <span class="column-dot todo-dot"></span>
-                            <h3>To Do</h3>
-                        </div>
-                        <p>Tasks waiting to be started</p>
-                    </div>
-
-                    <span class="task-count">2</span>
-                </div>
-
-                <div class="tasks">
-
-                    <article class="task-card">
-                        <div class="card-top">
-                            <span class="priority priority-low">Low</span>
-                            <button class="more-btn" type="button">•••</button>
-                        </div>
-
-                        <h4>Learn HTML</h4>
-                        <p>Build a strong foundation in HTML structure and elements.</p>
-
-                        <div class="card-footer">
-                            <span>📅 Dec 20, 2026</span>
-                        </div>
-                    </article>
-
-                    <article class="task-card">
-                        <div class="card-top">
-                            <span class="priority priority-high">High</span>
-                            <button class="more-btn" type="button">•••</button>
-                        </div>
-
-                        <h4>Design Homepage</h4>
-                        <p>Create a clean and professional homepage layout.</p>
-
-                        <div class="card-footer">
-                            <span>📅 Dec 21, 2026</span>
-                        </div>
-                    </article>
-
-                </div>
-            </div>
-
-            <!-- IN PROGRESS -->
-            <div class="column progress-column">
-                <div class="column-header">
-                    <div>
-                        <div class="column-title">
-                            <span class="column-dot progress-dot"></span>
-                            <h3>In Progress</h3>
-                        </div>
-                        <p>Tasks currently being worked on</p>
-                    </div>
-
-                    <span class="task-count">2</span>
-                </div>
-
-                <div class="tasks">
-
-                    <article class="task-card">
-                        <div class="card-top">
-                            <span class="priority priority-medium">Medium</span>
-                            <button class="more-btn" type="button">•••</button>
-                        </div>
-
-                        <h4>Write CSS</h4>
-                        <p>Style the application with a modern and responsive design.</p>
-
-                        <div class="card-footer">
-                            <span>📅 Dec 22, 2026</span>
-                        </div>
-                    </article>
-
-                    <article class="task-card">
-                        <div class="card-top">
-                            <span class="priority priority-high">High</span>
-                            <button class="more-btn" type="button">•••</button>
-                        </div>
-
-                        <h4>Create Components</h4>
-                        <p>Build reusable components for the Kanban application.</p>
-
-                        <div class="card-footer">
-                            <span>📅 Dec 23, 2026</span>
-                        </div>
-                    </article>
-
-                </div>
-            </div>
-
-            <!-- DONE -->
-            <div class="column done-column">
-                <div class="column-header">
-                    <div>
-                        <div class="column-title">
-                            <span class="column-dot done-dot"></span>
-                            <h3>Done</h3>
-                        </div>
-                        <p>Successfully completed tasks</p>
-                    </div>
-
-                    <span class="task-count">2</span>
-                </div>
-
-                <div class="tasks">
-
-                    <article class="task-card completed">
-                        <div class="card-top">
-                            <span class="priority priority-low">Low</span>
-                            <button class="more-btn" type="button">•••</button>
-                        </div>
-
-                        <h4>Create Project Folder</h4>
-                        <p>Set up the project structure and required files.</p>
-
-                        <div class="card-footer">
-                            <span>✓ Completed · Dec 18, 2026</span>
-                        </div>
-                    </article>
-
-                    <article class="task-card completed">
-                        <div class="card-top">
-                            <span class="priority priority-medium">Medium</span>
-                            <button class="more-btn" type="button">•••</button>
-                        </div>
-
-                        <h4>Set Up VS Code</h4>
-                        <p>Configure the development environment for the project.</p>
-
-                        <div class="card-footer">
-                            <span>✓ Completed · Dec 19, 2026</span>
-                        </div>
-                    </article>
-
-                </div>
-            </div>
 
         </section>
+
+
+        <!-- BOARD AND CALENDAR -->
+        <div class="workspace-layout">
+
+            <!-- TASK BOARD -->
+            <section class="board-section" id="board">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My Tasks</h2>
+                        <p>Track your daily progress.</p>
+                    </div>
+
+                    <span class="board-label">Kanban Board</span>
+                </div>
+
+
+                <div class="board">
+
+                    <!-- TO DO -->
+                    <div class="column" data-status="todo">
+
+                        <div class="column-heading">
+                            <h3><span class="dot todo-dot"></span> To Do</h3>
+                            <span id="todo-count" class="count">0</span>
+                        </div>
+
+                        <div class="task-list" id="todo-list"></div>
+
+                    </div>
+
+
+                    <!-- DOING -->
+                    <div class="column" data-status="doing">
+
+                        <div class="column-heading">
+                            <h3><span class="dot doing-dot"></span> In Progress</h3>
+                            <span id="doing-count" class="count">0</span>
+                        </div>
+
+                        <div class="task-list" id="doing-list"></div>
+
+                    </div>
+
+
+                    <!-- DONE -->
+                    <div class="column" data-status="done">
+
+                        <div class="column-heading">
+                            <h3><span class="dot done-dot"></span> Completed</h3>
+                            <span id="done-count" class="count">0</span>
+                        </div>
+
+                        <div class="task-list" id="done-list"></div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- RIGHT SIDE PANEL -->
+            <aside class="right-panel" id="calendar">
+
+                <div class="calendar-card">
+
+                    <h2>Calendar</h2>
+                    <p class="calendar-subtitle">Your monthly overview</p>
+
+                    <div class="calendar-header">
+                        <button id="prev-month" type="button">‹</button>
+                        <h3 id="month-year"></h3>
+                        <button id="next-month" type="button">›</button>
+                    </div>
+
+                    <div class="calendar-grid" id="calendar-grid"></div>
+
+                </div>
+
+
+                <div class="tips-card">
+
+                    <div class="tips-icon">✦</div>
+
+                    <h3>Stay Productive!</h3>
+
+                    <p>
+                        Break your work into smaller tasks.
+                        Complete one task at a time and keep moving forward.
+                    </p>
+
+                </div>
+
+            </aside>
+
+        </div>
 
         <footer>
-            <p>TaskFlow Kanban Board</p>
-            <span>Built with HTML & CSS</span>
+            <p>Made with ♥ | TaskFlow Dashboard</p>
         </footer>
 
     </main>
 
-    <script src="script.js"></script>
+</div>
+
+<script src="script.js"></script>
 
 </body>
 </html>
