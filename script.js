@@ -1,455 +1,483 @@
 
-/* =====================================
-   TASKFLOW - JAVASCRIPT
-===================================== */
+/* =========================================
+   TASKFLOW - KANBAN BOARD
+   WEEK 3 COMPLETE JAVASCRIPT
+========================================= */
 
-// 1. TASK DATA
+// STORAGE KEY
+const STORAGE_KEY = "taskflow_tasks";
 
-let tasks = [
-    {
-        id: 1,
-        title: "Complete HTML Assignment",
-        priority: "High",
-        status: "todo"
-    },
-    {
-        id: 2,
-        title: "Practice CSS Design",
-        priority: "Medium",
-        status: "doing"
-    },
-    {
-        id: 3,
-        title: "Learn JavaScript Basics",
-        priority: "High",
-        status: "done"
-    },
-    {
-        id: 4,
-        title: "Prepare Project Report",
-        priority: "Low",
-        status: "todo"
+// TASK DATA
+let tasks = loadTasks();
+
+// HTML ELEMENTS
+const taskForm = document.getElementById("task-form");
+const taskTitle = document.getElementById("task-title");
+const taskPriority = document.getElementById("task-priority");
+const searchInput = document.getElementById("search-task");
+
+const importButton = document.getElementById("import-tasks");
+const clearButton = document.getElementById("clear-board");
+const message = document.getElementById("message");
+
+// LOAD TASKS FROM LOCAL STORAGE
+function loadTasks() {
+    try {
+        const savedTasks = localStorage.getItem(STORAGE_KEY);
+
+        if (!savedTasks) {
+            return [];
+        }
+
+        const parsedTasks = JSON.parse(savedTasks);
+
+        if (!Array.isArray(parsedTasks)) {
+            return [];
+        }
+
+        return parsedTasks.filter(task =>
+            task &&
+            task.id !== undefined &&
+            typeof task.title === "string" &&
+            ["todo", "doing", "done"].includes(task.status) &&
+            ["Low", "Medium", "High"].includes(task.priority)
+        );
+
+    } catch (error) {
+        console.error("Unable to load saved tasks:", error);
+        return [];
     }
-];
+}
 
-// Required workflow order
-const statuses = ["todo", "doing", "done"];
+// SAVE TASKS
+function saveTasks() {
+    try {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(tasks)
+        );
 
+        return true;
 
-/* =====================================
-   2. RENDER TASKS
-===================================== */
+    } catch (error) {
+        console.error("Unable to save tasks:", error);
 
-function render() {
+        showMessage(
+            "Unable to save tasks. Check your browser storage.",
+            true
+        );
 
-    const columns = {
+        return false;
+    }
+}
+
+// SHOW MESSAGE
+function showMessage(text, isError = false) {
+    message.textContent = text;
+    message.classList.toggle("error", isError);
+
+    if (text) {
+        setTimeout(() => {
+            if (message.textContent === text) {
+                message.textContent = "";
+            }
+        }, 4000);
+    }
+}
+
+// SAFE HTML TEXT
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, character => {
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        };
+
+        return entities[character];
+    });
+}
+
+// ADD TASK
+taskForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const title = taskTitle.value.trim();
+    const priority = taskPriority.value;
+
+    if (!title) {
+        showMessage("Please enter a task title.", true);
+        return;
+    }
+
+    const newTask = {
+        id: Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+        title: title,
+        priority: priority,
+        status: "todo"
+    };
+
+    tasks.push(newTask);
+
+    saveTasks();
+    renderTasks();
+
+    taskForm.reset();
+
+    taskPriority.value = "Medium";
+
+    showMessage("Task added successfully!");
+});
+
+// RENDER TASKS
+function renderTasks() {
+
+    const lists = {
         todo: document.getElementById("todo-list"),
         doing: document.getElementById("doing-list"),
         done: document.getElementById("done-list")
     };
 
-    // Clear all task columns
-    Object.values(columns).forEach(function(column) {
-        column.innerHTML = "";
+    Object.values(lists).forEach(list => {
+        list.innerHTML = "";
     });
 
-    // Read search text
-    const searchText = document
-        .getElementById("search-task")
-        .value.toLowerCase()
-        .trim();
+    const searchText = searchInput.value.trim().toLowerCase();
 
-    // Display matching tasks
-    tasks.forEach(function(task) {
+    const visibleTasks = tasks.filter(task =>
+        task.title.toLowerCase().includes(searchText)
+    );
 
-        if (!task.title.toLowerCase().includes(searchText)) {
-            return;
-        }
+    visibleTasks.forEach(task => {
 
         const card = document.createElement("div");
+
         card.className = "task-card";
-        card.dataset.id = task.id;
 
-        // Task title
-        const title = document.createElement("h3");
-        title.textContent = task.title;
-        title.dataset.action = "edit";
+        const priorityClass = task.priority.toLowerCase();
 
-        // Priority label
-        const priority = document.createElement("span");
-        priority.className =
-            "priority priority-" + task.priority.toLowerCase();
+        let moveButton = "";
 
-        priority.textContent = task.priority + " Priority";
-
-        // Action buttons
-        const actions = document.createElement("div");
-        actions.className = "task-actions";
-
-        const index = statuses.indexOf(task.status);
-
-        // Move left
-        if (index > 0) {
-
-            const leftButton = document.createElement("button");
-
-            leftButton.textContent = "← Move";
-            leftButton.dataset.action = "left";
-
-            actions.appendChild(leftButton);
+        if (task.status === "todo") {
+            moveButton = `
+                <button data-action="move" data-id="${escapeHTML(task.id)}">
+                    Start →
+                </button>
+            `;
         }
 
-        // Move right
-        if (index < statuses.length - 1) {
-
-            const rightButton = document.createElement("button");
-
-            rightButton.textContent = "Move →";
-            rightButton.dataset.action = "right";
-
-            actions.appendChild(rightButton);
+        else if (task.status === "doing") {
+            moveButton = `
+                <button data-action="move" data-id="${escapeHTML(task.id)}">
+                    Complete →
+                </button>
+            `;
         }
 
-        // Delete
-        const deleteButton = document.createElement("button");
+        else {
+            moveButton = `
+                <button data-action="move" data-id="${escapeHTML(task.id)}">
+                    Reopen ↶
+                </button>
+            `;
+        }
 
-        deleteButton.textContent = "Delete";
-        deleteButton.className = "delete-btn";
-        deleteButton.dataset.action = "delete";
+        card.innerHTML = `
+            <div class="task-meta">
+                <span class="priority ${priorityClass}">
+                    ${escapeHTML(task.priority)}
+                </span>
 
-        actions.appendChild(deleteButton);
+                <span class="task-id">
+                    TASK
+                </span>
+            </div>
 
-        // Add elements to card
-        card.appendChild(title);
-        card.appendChild(priority);
-        card.appendChild(actions);
+            <h4 title="Double-click to edit">
+                ${escapeHTML(task.title)}
+            </h4>
 
-        columns[task.status].appendChild(card);
+            <div class="task-actions">
 
+                ${moveButton}
+
+                <button
+                    data-action="edit"
+                    data-id="${escapeHTML(task.id)}">
+                    Edit
+                </button>
+
+                <button
+                    class="delete-btn"
+                    data-action="delete"
+                    data-id="${escapeHTML(task.id)}">
+                    Delete
+                </button>
+
+            </div>
+        `;
+
+        card.querySelector("h4").addEventListener("dblclick", () => {
+            editTask(task.id);
+        });
+
+        lists[task.status].appendChild(card);
     });
 
+    // EMPTY COLUMN MESSAGES
+    Object.entries(lists).forEach(([status, list]) => {
 
-    // Empty column messages
-    Object.entries(columns).forEach(function([status, column]) {
+        if (list.children.length === 0) {
 
-        if (column.children.length === 0) {
+            const empty = document.createElement("p");
 
-            const message = document.createElement("p");
+            empty.className = "empty-state";
 
-            message.className = "empty-message";
-            message.textContent = "No tasks available";
+            empty.textContent = searchText
+                ? "No matching tasks"
+                : "No tasks here yet";
 
-            column.appendChild(message);
+            list.appendChild(empty);
         }
-
     });
 
-
-    // Update column counts
-    document.getElementById("todo-count").textContent =
-        tasks.filter(task => task.status === "todo").length;
-
-    document.getElementById("doing-count").textContent =
-        tasks.filter(task => task.status === "doing").length;
-
-    document.getElementById("done-count").textContent =
-        tasks.filter(task => task.status === "done").length;
-
-
-    // Update dashboard statistics
-    document.getElementById("total-count").textContent =
-        tasks.length;
-
-    document.getElementById("stat-todo").textContent =
-        tasks.filter(task => task.status === "todo").length;
-
-    document.getElementById("stat-doing").textContent =
-        tasks.filter(task => task.status === "doing").length;
-
-    document.getElementById("stat-done").textContent =
-        tasks.filter(task => task.status === "done").length;
-
+    updateStatistics(visibleTasks);
 }
 
+// UPDATE COUNTS AND STATISTICS
+function updateStatistics(visibleTasks) {
 
-/* =====================================
-   3. ADD NEW TASK
-===================================== */
+    const todo = tasks.filter(task => task.status === "todo").length;
+    const doing = tasks.filter(task => task.status === "doing").length;
+    const done = tasks.filter(task => task.status === "done").length;
 
-const taskForm = document.getElementById("task-form");
+    document.getElementById("total-count").textContent = tasks.length;
 
-taskForm.addEventListener("submit", function(event) {
+    document.getElementById("todo-count").textContent = todo;
+    document.getElementById("doing-count").textContent = doing;
+    document.getElementById("done-count").textContent = done;
 
-    event.preventDefault();
+    // COLUMN COUNTS SHOW FILTERED TASKS
+    document.getElementById("todo-column-count").textContent =
+        visibleTasks.filter(task => task.status === "todo").length;
 
-    const titleInput = document.getElementById("task-title");
+    document.getElementById("doing-column-count").textContent =
+        visibleTasks.filter(task => task.status === "doing").length;
 
-    const title = titleInput.value.trim();
+    document.getElementById("done-column-count").textContent =
+        visibleTasks.filter(task => task.status === "done").length;
 
-    // Reject empty task
-    if (title === "") {
+    // COMPLETION PROGRESS
+    const percentage = tasks.length
+        ? Math.round((done / tasks.length) * 100)
+        : 0;
 
-        alert("Please enter a task title!");
+    document.getElementById("progress-percent").textContent =
+        percentage + "%";
 
+    document.getElementById("progress-fill").style.width =
+        percentage + "%";
+
+    // TODAY'S SUMMARY
+    document.getElementById("today-summary").textContent =
+        `${todo} tasks waiting, ${doing} in progress and ${done} completed.`;
+}
+
+// MOVE TASK
+function moveTask(id) {
+
+    const task = tasks.find(item => String(item.id) === String(id));
+
+    if (!task) return;
+
+    const nextStatus = {
+        todo: "doing",
+        doing: "done",
+        done: "todo"
+    };
+
+    task.status = nextStatus[task.status];
+
+    saveTasks();
+    renderTasks();
+
+    showMessage("Task status updated!");
+}
+
+// EDIT TASK
+function editTask(id) {
+
+    const task = tasks.find(item => String(item.id) === String(id));
+
+    if (!task) return;
+
+    const updatedTitle = prompt("Edit your task:", task.title);
+
+    if (updatedTitle === null) return;
+
+    if (!updatedTitle.trim()) {
+        showMessage("Task title cannot be empty.", true);
         return;
     }
 
-    const priority = document.getElementById("task-priority").value;
+    task.title = updatedTitle.trim();
 
-    // Create new task
-    const newTask = {
+    saveTasks();
+    renderTasks();
 
-        id: Date.now(),
+    showMessage("Task updated successfully!");
+}
 
-        title: title,
+// DELETE TASK
+function deleteTask(id) {
 
-        priority: priority,
+    const confirmed = confirm("Are you sure you want to delete this task?");
 
-        status: "todo"
+    if (!confirmed) return;
 
-    };
+    tasks = tasks.filter(task => String(task.id) !== String(id));
 
-    // Add task to array
-    tasks.push(newTask);
+    saveTasks();
+    renderTasks();
 
-    // Clear form
-    taskForm.reset();
+    showMessage("Task deleted successfully!");
+}
 
-    // Refresh dashboard
-    render();
+// TASK BUTTON EVENTS
+document.querySelector(".board").addEventListener("click", function(event) {
 
-});
-
-
-/* =====================================
-   4. MOVE AND DELETE TASKS
-===================================== */
-
-const board = document.getElementById("board");
-
-board.addEventListener("click", function(event) {
-
-    const button = event.target.closest("button");
+    const button = event.target.closest("button[data-action]");
 
     if (!button) return;
 
-    const card = button.closest(".task-card");
-
-    if (!card) return;
-
-    const taskId = Number(card.dataset.id);
-
+    const id = button.dataset.id;
     const action = button.dataset.action;
 
-    // Find selected task
-    const task = tasks.find(function(item) {
-        return item.id === taskId;
-    });
-
-    if (!task) return;
-
-    const index = statuses.indexOf(task.status);
-
-    // Move left
-    if (action === "left" && index > 0) {
-
-        task.status = statuses[index - 1];
-
+    if (action === "move") {
+        moveTask(id);
     }
 
-    // Move right
-    else if (action === "right" && index < statuses.length - 1) {
-
-        task.status = statuses[index + 1];
-
+    else if (action === "edit") {
+        editTask(id);
     }
 
-    // Delete task
     else if (action === "delete") {
+        deleteTask(id);
+    }
+});
 
-        const answer = confirm(
-            "Are you sure you want to delete this task?"
+// LIVE SEARCH
+searchInput.addEventListener("input", function() {
+    renderTasks();
+});
+
+// IMPORT SAMPLE TASKS FROM JSONPLACEHOLDER
+async function importSampleTasks() {
+
+    importButton.disabled = true;
+    importButton.textContent = "Importing...";
+
+    showMessage("Fetching sample tasks...");
+
+    try {
+
+        const response = await fetch(
+            "https://jsonplaceholder.typicode.com/todos?_limit=5"
         );
 
-        if (!answer) return;
-
-        tasks = tasks.filter(function(item) {
-            return item.id !== taskId;
-        });
-
-    }
-
-    render();
-
-});
-
-
-/* =====================================
-   5. EDIT TASK TITLE
-===================================== */
-
-board.addEventListener("dblclick", function(event) {
-
-    if (!event.target.matches("h3[data-action='edit']")) {
-        return;
-    }
-
-    const card = event.target.closest(".task-card");
-
-    const taskId = Number(card.dataset.id);
-
-    const task = tasks.find(function(item) {
-        return item.id === taskId;
-    });
-
-    if (!task) return;
-
-    const newTitle = prompt(
-        "Enter new task title:",
-        task.title
-    );
-
-    if (newTitle === null) return;
-
-    if (newTitle.trim() === "") {
-
-        alert("Task title cannot be empty!");
-
-        return;
-    }
-
-    task.title = newTitle.trim();
-
-    render();
-
-});
-
-
-/* =====================================
-   6. SEARCH TASKS
-===================================== */
-
-document
-    .getElementById("search-task")
-    .addEventListener("input", function() {
-
-        render();
-
-    });
-
-
-/* =====================================
-   7. CALENDAR
-===================================== */
-
-let calendarDate = new Date();
-
-function renderCalendar() {
-
-    const year = calendarDate.getFullYear();
-
-    const month = calendarDate.getMonth();
-
-    const monthYear = document.getElementById("month-year");
-
-    const calendarGrid = document.getElementById("calendar-grid");
-
-    const monthNames = [
-        "January", "February", "March",
-        "April", "May", "June",
-        "July", "August", "September",
-        "October", "November", "December"
-    ];
-
-    monthYear.textContent = monthNames[month] + " " + year;
-
-    calendarGrid.innerHTML = "";
-
-    // Weekday headings
-    const weekdays = ["S", "M", "T", "W", "T", "F", "S"];
-
-    weekdays.forEach(function(day) {
-
-        const heading = document.createElement("span");
-
-        heading.textContent = day;
-
-        calendarGrid.appendChild(heading);
-
-    });
-
-    // First weekday of the month
-    const firstDay = new Date(year, month, 1).getDay();
-
-    // Number of days in the month
-    const totalDays = new Date(year, month + 1, 0).getDate();
-
-    // Empty spaces before day 1
-    for (let i = 0; i < firstDay; i++) {
-
-        const empty = document.createElement("span");
-
-        empty.className = "empty-day";
-
-        calendarGrid.appendChild(empty);
-
-    }
-
-    // Add all dates
-    for (let day = 1; day <= totalDays; day++) {
-
-        const dateElement = document.createElement("span");
-
-        dateElement.textContent = day;
-
-        dateElement.className = "day";
-
-        // Highlight today's date
-        const today = new Date();
-
-        if (
-            day === today.getDate() &&
-            month === today.getMonth() &&
-            year === today.getFullYear()
-        ) {
-
-            dateElement.classList.add("today");
-
+        if (!response.ok) {
+            throw new Error("Unable to fetch sample tasks.");
         }
 
-        calendarGrid.appendChild(dateElement);
+        const data = await response.json();
 
+        if (!Array.isArray(data) || data.length === 0) {
+            throw new Error("No sample tasks received.");
+        }
+
+        const importedTasks = data.map(item => ({
+
+            id: "api-" + item.id + "-" + Date.now() +
+                "-" + Math.random().toString(36).slice(2, 6),
+
+            title: item.title,
+
+            priority: "Medium",
+
+            status: item.completed ? "done" : "todo"
+
+        }));
+
+        tasks = [...tasks, ...importedTasks];
+
+        saveTasks();
+        renderTasks();
+
+        showMessage(`${importedTasks.length} sample tasks imported successfully!`);
+
+    } catch (error) {
+
+        console.error("Import error:", error);
+
+        showMessage(
+            "Import failed. Please check your internet connection and try again.",
+            true
+        );
+
+    } finally {
+
+        importButton.disabled = false;
+        importButton.textContent = "↓ Import Tasks";
     }
-
 }
 
+importButton.addEventListener("click", importSampleTasks);
 
-// Previous month
-document.getElementById("prev-month")
-    .addEventListener("click", function() {
+// CLEAR BOARD
+clearButton.addEventListener("click", function() {
 
-        calendarDate.setMonth(calendarDate.getMonth() - 1);
+    if (tasks.length === 0) {
+        showMessage("Your board is already empty.");
+        return;
+    }
 
-        renderCalendar();
+    const confirmed = confirm("Delete all tasks from your board?");
 
-    });
+    if (!confirmed) return;
 
+    tasks = [];
 
-// Next month
-document.getElementById("next-month")
-    .addEventListener("click", function() {
+    saveTasks();
+    renderTasks();
 
-        calendarDate.setMonth(calendarDate.getMonth() + 1);
+    showMessage("All tasks cleared!");
+});
 
-        renderCalendar();
+// DISPLAY TODAY'S DATE
+function displayDate() {
 
-    });
+    const today = new Date();
 
+    document.getElementById("today-date").textContent =
+        today.toLocaleDateString("en-IN", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+}
 
-/* =====================================
-   8. START APPLICATION
-===================================== */
+// INITIALIZE APPLICATION
+function initApp() {
 
-render();
+    displayDate();
 
-renderCalendar();
+    renderTasks();
+
+    console.log("TaskFlow initialized successfully!");
+}
+
+initApp();   
