@@ -1,1 +1,26 @@
-TaskFlow is a modern and responsive task management dashboard built using HTML, CSS, and JavaScript. It helps users add, edit, delete, search, and organize tasks into To Do, Doing, and Done sections. It also includes priority management, task statistics, and an interactive calendar to make daily task management simple and efficient.
+
+# 🚀 TaskFlow – Collaborative Sprint & Kanban Workspace
+
+TaskFlow is a modern task management web application that helps users organize tasks, track progress, and manage projects efficiently.
+
+## ✨ Features
+- Manage tasks using a Kanban board.
+- Add, edit, and delete tasks.
+- Set task priorities.
+- Search for tasks.
+- Track task progress.
+- Workspace, Calendar, and Projects pages.
+
+## 🛠️ Technologies Used
+- HTML
+- CSS
+- JavaScript
+- Local Storage
+
+## 🚀 How to Run
+1. Clone the repository.
+2. Open the project in VS Code.
+3. Run `index.html` using Live Server.
+
+## 👩‍💻 Developed By
+**Chandra Trisaie Chowdary**
