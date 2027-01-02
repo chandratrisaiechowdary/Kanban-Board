@@ -1,26 +1,79 @@
+# 🚀 TaskFlow — Collaborative Sprint & Kanban Workspace
 
-# 🚀 TaskFlow – Collaborative Sprint & Kanban Workspace
-
-TaskFlow is a modern task management web application that helps users organize tasks, track progress, and manage projects efficiently.
+TaskFlow is a modern, responsive **Kanban productivity workspace** built using **HTML, CSS, and JavaScript**. It helps users organize and track tasks across To Do, In Progress, and Completed columns with drag-and-drop functionality, priority labels, search, progress tracking, and LocalStorage persistence.
 
 ## ✨ Features
-- Manage tasks using a Kanban board.
-- Add, edit, and delete tasks.
-- Set task priorities.
-- Search for tasks.
-- Track task progress.
-- Workspace, Calendar, and Projects pages.
 
-## 🛠️ Technologies Used
-- HTML
-- CSS
-- JavaScript
-- Local Storage
+- 📋 Kanban board with 3 task columns
+- 🖱️ Native drag-and-drop task management
+- ➕ Add, ✏️ edit and 🗑️ delete tasks
+- 🔎 Search and filter tasks
+- 🏷️ Task priority labels
+- 📊 Task statistics and completion progress
+- 💾 LocalStorage data persistence
+- ⌨️ Keyboard-friendly move controls
+- 📱 Responsive desktop, tablet and mobile design
+- 📥 Import sample tasks
+- 🧹 Clear board option
+
+## 🛠️ Technologies
+
+**HTML5 • CSS3 • JavaScript • HTML Drag & Drop API • LocalStorage • JSONPlaceholder API • Git & GitHub**
+
+## 📂 Project Structure
+
+```text
+TaskFlow/
+├── index.html
+├── style.css
+├── script.js
+└── README.md
+```
 
 ## 🚀 How to Run
-1. Clone the repository.
-2. Open the project in VS Code.
-3. Run `index.html` using Live Server.
 
-## 👩‍💻 Developed By
-**Chandra Trisaie Chowdary**
+1. Clone the repository:
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+2. Open the project folder.
+3. Open `index.html` in a browser, or use **Live Server** in VS Code.
+
+## 🌐 Live Demo
+
+**Live Project:** `YOUR_LIVE_PROJECT_URL`
+
+## 📸 Preview
+
+Add your project screenshot or demo GIF:
+
+```markdown
+![TaskFlow Dashboard](./screenshots/taskflow-dashboard.png)
+```
+
+## 🎯 Project Highlights
+
+TaskFlow demonstrates **DOM manipulation, event handling, drag-and-drop, LocalStorage, responsive design, CSS Grid/Flexbox, search and filtering, dynamic UI rendering, and API integration**.
+
+## 🔮 Future Improvements
+
+- User authentication
+- Cloud database
+- Real-time collaboration
+- Calendar and reminders
+- Dark mode
+- Advanced productivity analytics
+
+## 👩‍💻 Author
+
+**Chandra Trisaie Chowdary**  
+B.Tech — Artificial Intelligence & Machine Learning
+
+## ⭐ Acknowledgement
+
+Developed as part of my **remote Web Development Internship at SkillMe** to gain practical experience in building interactive and responsive web applications.
+
+---
+
+*For educational and portfolio purposes.*
